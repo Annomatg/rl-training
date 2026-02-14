@@ -1,0 +1,5 @@
+VehicleName,SceneFile,MaxSpeed,Acceleration,Friction,BrakeForce,Gravity,GroundStickForce,DriftFactor,AirControl,Mass,MaxClimbAngle,MinCollisionSpeed,DriftSlipFactor,DriftTurnBonus,DriftSpeedLoss,MinDriftSpeed,DriftSlideStrength,SupportDriftAction,SuspensionStiffness,SuspensionDamping,SuspensionRestLength,TurnSpeed,MinTurnSpeed,ParticleEmitThreshold,ParticleOffsetX,ParticleOffsetY,ParticleOffsetZ
+DefaultVehicle,character_body_3d.tscn,15,10,8,20,20,2,0.95,0.3,2000,45,5,0.7,1.8,0.9,8,0.3,FALSE,50,5,1,3,8,0.3,0.8,-0.3,0
+SportsCar,character_body_3d.tscn,25,15,8,20,20,2,0.95,0.3,1500,45,5,0.6,2,0.85,8,0.3,FALSE,60,6,1,4,8,0.3,0.8,-0.3,0
+HeavyTruck,character_body_3d.tscn,13,8,10,30,20,3,0.98,0.2,4000,40,8,0.8,1.5,0.95,10,0.2,FALSE,40,8,1.2,2,10,0.3,0.8,-0.3,0
+AgileBuggy,character_body_3d.tscn,18,13,7,18,20,2,0.93,0.4,1200,50,4,0.65,1.9,0.88,7,0.35,FALSE,60,6,1.2,5,6,0.3,0.8,-0.3,0

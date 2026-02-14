@@ -1,0 +1,33 @@
+# RL Training Dependencies
+# Python 3.10+ required
+
+# Core RL framework
+stable-baselines3[extra]>=2.7.1
+gymnasium>=1.2.3
+
+# .NET integration
+pythonnet>=3.0
+
+# Deep learning backend
+torch>=2.3
+torchvision>=0.18
+
+# ONNX export
+onnx>=1.17
+onnxruntime>=1.23
+onnxscript>=0.5.7
+
+# Optimization
+scikit-optimize>=0.10.2
+
+# Utilities
+numpy>=2.1
+pyyaml>=6.0
+tensorboard>=2.17
+matplotlib>=3.9
+pillow>=11.0
+pygame>=2.6
+tqdm>=4.66
+
+# Development/testing
+pytest>=8.3

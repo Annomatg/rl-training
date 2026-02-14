@@ -1,0 +1,10 @@
+Key,ValueType,FloatValue,StringValue,Description
+InitialEliteSpawnChance,Float,0.1,,Initial chance for an elite enemy to spawn
+EliteSizeFactor,Float,1.5,,Scale for the sprite of elite enemies
+EliteExperienceFactor,Float,5,,Multiplier for Experience when elite is killed
+EliteCoinFactor,Float,5,,Multiplier for Coins when elite is killed
+EliteSpecialLootFactor,Float,10,,Multiplier for dropping special loot when elite is killed
+EliteHealthFactor,Float,2.5,,Health multiplier for elite enemies
+EliteDamageFactor,Float,1.8,,Damage multiplier for elite enemies
+MaxElitesPerWave,Float,3,,Maximum number of elite enemies per wave
+SpecialCoinDropChance,Float,0.0001,,Change that killing an enemy drops a special coin

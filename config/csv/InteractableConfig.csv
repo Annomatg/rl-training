@@ -1,0 +1,4 @@
+Type,SceneFile,InteractionRange,InteractionPriority,PromptText,LootDrops,ColorR,ColorG,ColorB,HasParticles,ParticleIntensity
+CoinChest,destroyable_crate.tscn,12,0,Press E to interact,CoinPile,1,0.8,0,TRUE,30
+DifficultyShrine,difficulty_shrine.tscn,12,0,Press E to interact,Difficult,0,1,0,TRUE,20
+ExpChest,destroyable_crate.tscn,12,0,Press E to interact,ExpPile,1,0,0.8,TRUE,30

@@ -1,0 +1,11 @@
+Type,ItemType,DropChance,MinAmount,MaxAmount,AutoDrag,SpawnHeightOffset,ScatterRadius,IsSpecialItem,LootType,ValueType,Value,ModifierType,EffectName,EffectDuration,EffectValue
+Gem,Gem,0,1,1,FALSE,2,0.5,FALSE,Value,Experience,1,None,,,
+Coin,Coin,0,1,1,TRUE,2.5,0.5,FALSE,Value,Coin,1,None,,,
+SpecialCoin,SpecialCoin,0,1,1,TRUE,2.5,0.5,FALSE,Value,SpecialCoin,1,None,,,
+Shield,Shield,30,1,1,FALSE,2.5,1,TRUE,Effect,Invalid,5,None,Shield,20,100
+Magnet,Magnet,40,1,1,FALSE,2.5,1,TRUE,Effect,Invalid,0,None,Magnet,0,0
+Key,Key,15,1,1,FALSE,2.5,1,TRUE,Value,Key,1,None,,,
+RepairKit,RepairKit,15,1,1,FALSE,2.5,1,TRUE,Effect,Invalid,100000,None,Heal,0,50
+Difficult,,0,1,1,FALSE,2,0.5,FALSE,WorldModifier,Invalid,0.05,Difficulty,,,
+CoinPile,Coin,0,5,5,TRUE,2.5,2,FALSE,Value,Coin,1,None,,,
+ExpPile,Gem,0,5,5,FALSE,2.5,2,FALSE,Value,Experience,1,None,,,

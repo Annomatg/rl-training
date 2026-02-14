@@ -1,0 +1,4 @@
+BossType,SceneFile,HealthMultiplier,ArmorReduction,PhaseCount,PhaseThresholdsRaw,AttackPatternsRaw,AttackTimingsRaw,MovementSpeed,MovementPattern,MovementRadius,MinionTypeRaw,SummonInterval,MaxMinions,Scale,TintColor,LootMultiplier,GuaranteedDropRaw
+FlyingDrone,basic_boss.tscn,10,5,3,"75,50","Grenade,SniperShot|Grenade,SniperShot|Grenade","1.0,0.8,0.6",1.5,Circling,15,SpeedDemon,2,3,2,0.8|0.2|0.2,3,"Magnet,RepairKit"
+Turret,basic_boss.tscn,15,10,2,50,"SniperShot|Grenade,SniperShot","1.2,1.0",0.8,Stationary,0,FlyingDrone,3,10,2.5,0.2|0.8|0.2,2.5,"RepairKit,Shield"
+BasicSoldier,basic_boss.tscn,8,3,3,"70,40","SniperShot|Grenade,SniperShot|SniperShot,Grenade","0.9,0.7,0.5",1.2,KeepDistance,20,,0,0,1.5,,2,RepairKit

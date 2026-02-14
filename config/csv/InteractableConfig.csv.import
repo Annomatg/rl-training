@@ -1,0 +1,15 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cwc4hbcu86uwb"
+valid=false
+
+[deps]
+
+source_file="res://config/csv/InteractableConfig.csv"
+
+[params]
+
+compress=true
+delimiter=0

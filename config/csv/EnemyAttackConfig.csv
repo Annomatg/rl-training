@@ -1,0 +1,5 @@
+AttackType,Cooldown,WindupTime,ActiveTime,Damage,Radius,SceneFile,WarningColor,DamageColor,MinRange,MaxRange,UsePrediction,PredictionScale,RequiresLineOfSight
+Grenade,5,2,0.5,30,4,grenade_indicator.tscn,"1,1,0,0.3","1,0,0,0.5",5,25,true,0.8,false
+SniperShot,8,1.5,0.2,50,0.5,sniper_line.tscn,"1,0,0,0.4","1,0.2,0.2,0.8",15,40,true,0.9,true
+SelfDestruct,1,0.5,0.3,80,6,explosion_sphere.tscn,"1,0.5,0,0.3","1,0,0,0.7",0,8,false,0,false
+CloseCombat,3,0.8,0.3,25,2.5,melee_sphere.tscn,"1,0,1,0.25","1,0,0.5,0.5",0,4,false,0,false

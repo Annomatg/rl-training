@@ -1,0 +1,139 @@
+{
+  "parameters": {
+    "progress_weight": {
+      "value": 1.5,
+      "range": [0.5, 3.0],
+      "description": "Weight for reward when making progress toward target"
+    },
+    "speed_bonus_factor": {
+      "value": 0.01,
+      "range": [0.0, 0.03],
+      "description": "Bonus multiplier for faster progress (encourages speed)"
+    },
+    "alignment_threshold": {
+      "value": 0.7,
+      "range": [0.5, 0.8],
+      "description": "Minimum alignment with target direction to get bonus (dot product, 0.7 = ~45 degrees)"
+    },
+    "alignment_bonus_weight": {
+      "value": 0.15,
+      "range": [0.0, 0.3],
+      "description": "Weight for alignment bonus when facing target"
+    },
+    "success_distance": {
+      "value": 1.5,
+      "range": [0.5, 3.0],
+      "description": "Distance threshold for episode success (meters)"
+    },
+    "success_reward": {
+      "value": 60.0,
+      "range": [30.0, 100.0],
+      "description": "Reward bonus for successfully reaching target"
+    },
+    "timeout_penalty": {
+      "value": -15.0,
+      "range": [-25.0, -5.0],
+      "description": "Penalty for timeout (max steps reached, negative value)"
+    },
+    "reverse_penalty": {
+      "value": 0.5,
+      "range": [0.0, 2.0],
+      "description": "Penalty for driving backward (0 = disabled)"
+    },
+    "steering_smoothness_penalty": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - Penalty for aggressive steering (physics requires aggressive inputs)"
+    },
+    "negative_progress_penalty": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - Multiplier for penalty when moving away from target (caused confusion)"
+    },
+    "low_speed_threshold": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - Speed below which to apply penalty (caused confusion)"
+    },
+    "low_speed_penalty": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - Penalty per step when below low_speed_threshold"
+    },
+    "no_progress_threshold": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - Progress magnitude below which to apply penalty (caused confusion)"
+    },
+    "no_progress_penalty": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - Penalty per step when making no progress"
+    },
+    "enemy_collision_penalty": {
+      "value": 15.0,
+      "range": [10.0, 50.0],
+      "description": "Penalty for collision with enemies/obstacles (0 = disabled)"
+    },
+    "front_obstacle_penalty": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - Old throttle-dependent penalty replaced by obstacle_proximity_weight"
+    },
+    "throttle_factor": {
+      "value": 0.0,
+      "range": [0.0, 0.0],
+      "description": "DISABLED - No longer used (was for throttle-dependent front obstacle penalty)"
+    },
+    "obstacle_danger_radius": {
+      "value": 0.3,
+      "range": [0.15, 0.5],
+      "description": "Normalized distance (0.0-1.0) at which obstacles become dangerous (0.3 = 15m, 0.5 = 25m)"
+    },
+    "obstacle_proximity_weight": {
+      "value": 2.0,
+      "range": [0.5, 5.0],
+      "description": "Weight for smooth quadratic proximity penalty across all 6 sensors (max-based, not sum)"
+    },
+    "progress_gate_factor": {
+      "value": 0.5,
+      "range": [0.0, 0.8],
+      "description": "Scales down progress/alignment rewards near obstacles (0.0 = no gating, 0.8 = max 80% reduction)"
+    }
+  },
+  "notes": [
+    "This is a TEMPLATE file. Copy to reward_config.json to use.",
+    "The 'value' field is the default parameter value.",
+    "The 'range' field [min, max] defines the search space for Bayesian Optimization.",
+    "Set range to [value, value] to disable optimization for a parameter (makes it constant).",
+    "Use range [0.0, 0.0] to completely disable a penalty (generates no code).",
+    "",
+    "Quick Start:",
+    "  cp reward_config.json.template reward_config.json",
+    "  python run_batch_optimization.py --experiments 20",
+    "",
+    "Core parameters (tune these first):",
+    "  - progress_weight: Main reward signal (1.5-3.0 typical)",
+    "  - success_distance: How close is 'close enough' (1.0-3.0 meters)",
+    "  - success_reward: How much to reward success (30-100 points)",
+    "",
+    "Obstacle avoidance (NEW - for ScenarioLevel >= 2):",
+    "  - obstacle_danger_radius: Detection range (0.3 = 15m, 0.5 = 25m)",
+    "  - obstacle_proximity_weight: Penalty strength (2.0-5.0 recommended)",
+    "  - progress_gate_factor: Allow detours near obstacles (0.5 = 50% reduction)",
+    "  These replace the old broken front_obstacle_penalty system.",
+    "",
+    "Other penalties (enable if needed):",
+    "  - enemy_collision_penalty: Punish hitting obstacles (10-50)",
+    "  - reverse_penalty: Prevent backward driving (0.5-2.0)",
+    "",
+    "Advanced tuning:",
+    "  - alignment_threshold + alignment_bonus_weight: Reward facing target",
+    "  - speed_bonus_factor: Reward faster completion (0.01-0.03)",
+    "",
+    "Disabled parameters (kept for historical reference):",
+    "  - steering_smoothness_penalty, negative_progress_penalty, low_speed_*,",
+    "    no_progress_*, front_obstacle_penalty, throttle_factor",
+    "  These are set to range [0.0, 0.0] and generate no code."
+  ]
+}

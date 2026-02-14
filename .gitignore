@@ -1,0 +1,34 @@
+# .NET build artifacts
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.pdb
+*.dll
+*.xml
+*.runtimeconfig.json
+*.deps.json
+TestResults/
+
+# Python
+__pycache__/
+*.py[codz]
+*$py.class
+.pytest_cache/
+python/venv/
+python/logs/
+python/debug_images/
+python/*.pyc
+
+# Training artifacts - keep models but ignore logs
+python/models/*/logs/
+python/models/*/*.log
+
+# Claude specific
+.claude/settings.local.json
+
+# IDE
+.vs/
+.idea/
+*.swp

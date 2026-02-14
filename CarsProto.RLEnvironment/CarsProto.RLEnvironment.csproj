@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+      <Nullable>disable</Nullable>
+    <!-- Ensure all dependencies are copied to output -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+      <LangVersion>12</LangVersion>
+    <PackageId>CarsProto.RLEnvironment</PackageId>
+    <Version>1.0.0</Version>
+    <Description>RL Training gym environment for ProtoCar</Description>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CarsProto.Vehicle" Version="1.0.0" />
+    <PackageReference Include="CarsProto.Infrastructure" Version="1.0.0" />
+    <PackageReference Include="CarsProto.Shared" Version="1.0.0" />
+    <PackageReference Include="CarsProto.Enemies" Version="1.0.0" />
+  </ItemGroup>
+
+</Project>

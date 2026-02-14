@@ -1,0 +1,8 @@
+Type,ModifierType
+Coin,CoinMultiplier
+Experience,ExperienceMultiplier
+SpecialCoin,None
+Level,None
+Key,None
+ModReroll,None
+RequiredExperience,None

@@ -1,0 +1,8 @@
+Type,ValueType,SpriteFileName,Size,ColorR,ColorG,ColorB
+Coin,Coin,coin.png,3,1,0.843,0
+Gem,Experience,gem.png,0.75,0,1,1
+RepairKit,Invalid,repair.png,3,1,0,0
+Key,Invalid,key.png,3,1,1,0
+Shield,Invalid,shield.png,3,0.529,0.808,0.922
+Magnet,Invalid,magnet.png,3,0.627,0.125,0.941
+SpecialCoin,SpecialCoin,coin.png,3.5,1,0.647,0

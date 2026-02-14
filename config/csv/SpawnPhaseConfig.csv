@@ -1,0 +1,15 @@
+PhaseName,StartTime,Duration,SpawnInterval,SpawnCount,SpawnDistance,MinDistance,EnemyTypes,EliteChance,BossTypes,BossSpawnTime
+level1_early,0,120,2,1,30,0,"BasicEnemy",0.05,,0
+level1_rampup,120,180,1.5,2,35,50,"FlyingDrone,EliteGuard",0.1,,0
+level1_wave1,300,60,1,10,30,100,"FlyingDrone,EliteGuard",0.15,"FlyingDrone,Turret",330
+level1_mid,360,180,1.2,2,40,150,"FlyingDrone,EliteGuard",0.12,,0
+level1_wave2,540,60,0.8,4,35,200,"Turret,EliteGuard",0.2,"FlyingDrone,Turret,BasicSoldier",570
+level1_late,600,180,1,3,45,250,"FlyingDrone,Brute",0.15,,0
+level1_final,780,120,0.7,4,40,300,"SpeedDemon,EliteGuard",0.25,"FlyingDrone,Turret,BasicSoldier",810
+level2_early,0,90,1.8,1,30,0,"FlyingDrone,FastScout",0.08,,0
+level2_rampup,90,150,1.3,2,35,80,"FlyingDrone,FastScout,EliteGuard",0.12,,0
+level2_wave1,240,60,0.9,3,30,150,"FlyingDrone,FastScout,EliteGuard",0.18,"FlyingDrone,BasicSoldier",270
+level2_mid,300,180,1,3,40,200,"FlyingDrone,FastScout,EliteGuard,HeavyTank",0.15,,0
+level2_wave2,480,60,0.7,5,35,300,"FlyingDrone,FastScout,EliteGuard,HeavyTank",0.25,"FlyingDrone,BasicSoldier",510
+level2_late,540,180,0.9,4,45,400,"FlyingDrone,FastScout,EliteGuard,HeavyTank",0.2,,0
+level2_final,720,180,0.6,5,40,500,"FlyingDrone,FastScout,EliteGuard,HeavyTank",0.3,"FlyingDrone,BasicSoldier",750

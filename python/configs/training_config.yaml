@@ -1,0 +1,127 @@
+# ProtoCar RL Training Configuration
+# Environment, paths, and training settings
+# For PPO hyperparameters, see ppo_config.yaml
+
+# ============================================================================
+# Paths Configuration
+# ============================================================================
+paths:
+  # Absolute project root (null = auto-detect from RLTraining.sln location)
+  # When null, searches upward from current directory for RLTraining.sln or .git
+  project_root: null
+
+  # Relative to project_root
+  python_scripts_dir: "python"
+  rl_environment_dir: "CarsProto.RLEnvironment"
+
+  # Relative to python_scripts_dir
+  models_dir: "models"
+  logs_dir: "logs"
+  debug_images_dir: "debug_images"
+  configs_dir: "configs"
+  experiments_file: "experiments.json"
+  reward_config_file: "reward_config.json"
+
+  # C# build settings
+  build_config: "Debug"
+  target_framework: "net8.0"
+
+# ============================================================================
+# Vehicle Configuration
+# ============================================================================
+vehicle:
+  # Vehicle configuration name to load from VehicleConfig.csv
+  # If null, uses default simple kinematic vehicle
+  # Examples: "DefaultVehicle", "FastVehicle", "HeavyVehicle"
+  config_name: "DefaultVehicle"
+
+  # Vehicle type: "Simple" or "VehicleService"
+  # Simple: Fast kinematic model for baseline training
+  # VehicleService: Full physics simulation with realistic vehicle dynamics
+  vehicle_type: "VehicleService"
+
+# ============================================================================
+# Environment Configuration
+# ============================================================================
+environment:
+  # Random seed for reproducibility
+  seed: 42
+
+  # Maximum steps per episode before timeout (in RL decisions, not physics steps)
+  max_steps_per_episode: 1000
+
+  # Training scenario difficulty level
+  # 0 = StaticTarget: Just reach target, no obstacles (easiest)
+  # 2 = StaticObstacles: 5 static enemies blocking path (harder)
+  # Use lower levels for initial training or refinement
+  scenario_level: 2
+
+  # Number of physics simulation steps per RL decision
+  # 1 = instant reaction (fastest training, least realistic)
+  # 2-3 = realistic control latency (recommended for deployment)
+  # Higher values simulate sensor/actuator delays and reduce RL decision frequency
+  # IMPORTANT: RLModelInputProvider must use the SAME value for correct deployment behavior
+  physics_steps_per_rl_step: 3
+
+  # Episodes per scenario pattern
+  # How many episodes to use the same enemy spawn pattern before switching
+  # Higher values = more stable training, lower values = more pattern exploration
+  # Recommended: 5-10 for stable learning, 1 for maximum exploration (current behavior)
+  episodes_per_scenario: 10
+
+  # Number of parallel environments for training
+  # Higher values = faster training but more CPU/memory usage
+  # Recommended: 4-8 for desktop, 1 for debugging
+  num_parallel_envs: 12
+
+  # Use subprocess-based parallelization (SubprocVecEnv)
+  # Set to false to use single-threaded parallelization (DummyVecEnv) for debugging
+  use_subproc: true
+
+  # Normalize observations and rewards for better training stability
+  normalize_observations: true
+  normalize_rewards: true
+
+# ============================================================================
+# Training Configuration
+# ============================================================================
+training:
+  # Total training timesteps
+  total_timesteps: 200000  # 1M for optimization experiments
+
+  # Checkpoint frequency (save model every N steps)
+  checkpoint_frequency: 50000  # Save every 50K steps
+
+  # Evaluation frequency (evaluate on separate env every N steps)
+  eval_frequency: 10000  # Evaluate every 10K steps
+
+  # Number of episodes to run during evaluation
+  eval_episodes: 5
+
+# ============================================================================
+# TensorBoard Visualization
+# ============================================================================
+tensorboard:
+  # Enable trajectory visualization in TensorBoard
+  enabled: false
+
+  # Log episode trajectory every N episodes
+  log_frequency: 10
+
+# ============================================================================
+# Testing Configuration
+# ============================================================================
+testing:
+  # Number of episodes to run when testing a trained model
+  test_episodes: 100  # 100 episodes for reliable success rate measurement
+
+  # Enable episode recording and visualization during testing
+  render: false
+
+# ============================================================================
+# Phase-specific notes:
+# ============================================================================
+# Phase 1 (Milestone 1): Static target, no obstacles
+# - Simple scenario to establish baseline
+# - Expect convergence in 100-200K steps
+# - Success metric: 80%+ episodes reach target (< 5m distance)

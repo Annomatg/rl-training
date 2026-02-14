@@ -1,0 +1,73 @@
+# PPO Hyperparameters for ProtoCar Vehicle Training
+# This file contains ONLY PPO algorithm hyperparameters
+# For environment/training configuration, see training_config.yaml
+
+ppo:
+  # Learning rate for optimizer
+  learning_rate: 0.0003  # 3e-4
+
+  # Progressive learning rate schedule (recommended for stable convergence)
+  # Enables gradual reduction of learning rate over training
+  # Higher learning rate early for faster learning, lower later for fine-tuning
+  learning_rate_schedule:
+    enabled: true         # Set to false to use fixed learning_rate above
+    initial: 0.0003       # Starting learning rate (3e-4, standard for PPO)
+    final: 0.00001        # Final learning rate (1e-5, ~3% of initial)
+    decay_steps: 1000000  # Number of training steps to reach final value
+    # Linear interpolation progression:
+    #   Step 0: 3e-4 (faster learning)
+    #   Step 500k: ~1.5e-4 (midpoint)
+    #   Step 1000k: 1e-5 (fine-tuning)
+    #   Step >1000k: 1e-5 (stays at final value)
+
+  # Number of steps to collect before updating policy
+  # Higher values = more stable updates, but slower learning
+  n_steps: 2048
+
+  # Mini-batch size for gradient descent
+  # Should divide n_steps evenly
+  batch_size: 64
+
+  # Number of epochs to train on collected data
+  # Higher = more learning from same data, but risk of overfitting
+  n_epochs: 10
+
+  # Discount factor for future rewards
+  # Higher = agent cares more about long-term rewards
+  gamma: 0.99
+
+  # GAE (Generalized Advantage Estimation) lambda parameter
+  # Trade-off between bias and variance
+  gae_lambda: 0.95
+
+  # Clipping parameter for PPO objective
+  # Prevents large policy updates
+  # Used only when clip_range_schedule.enabled = false
+  clip_range: 0.2
+
+  # Progressive clip_range schedule (recommended for better convergence)
+  # Enables gradual reduction of clip_range over training
+  # More aggressive policy updates early, more conservative later
+  clip_range_schedule:
+    enabled: true   # Set to false to use fixed clip_range above
+    initial: 0.3    # Starting clip_range value
+    final: 0.1      # Final clip_range value (reached at decay_steps)
+    decay_steps: 300000  # Number of training steps to reach final value
+    # Linear interpolation progression:
+    #   Step 0: 0.3 (aggressive updates)
+    #   Step 150k: 0.2 (midpoint)
+    #   Step 200k: ~0.167
+    #   Step 300k: 0.1 (conservative updates)
+    #   Step >300k: 0.1 (stays at final value)
+
+  # Entropy coefficient (exploration bonus)
+  # Higher = more exploration, lower = more exploitation
+  # 0.0 = no exploration bonus for Phase 1 (deterministic target)
+  ent_coef: 0.0
+
+  # Value function coefficient in loss
+  vf_coef: 0.5
+
+  # Maximum gradient norm (gradient clipping)
+  max_grad_norm: 0.5
+

@@ -1,0 +1,16 @@
+Name,BaseValue,ModifierType,Description
+Damage Amplifier,0.15,DamagePercent,Increases all weapon damage by percentage
+Multi-Shot Module,1,ProjectileCount,Adds extra projectiles to all weapons
+Projectile Accelerator,0.05,ProjectileSpeedPercent,Increases projectile velocity
+Area Expansion Field,0.3,AreaOfEffect,Expands explosion and effect radius
+Rapid Fire Chip,0.2,AttackSpeedPercent,Increases attack speed for all weapons
+Critical Strike Enhancer,0.2,CriticalChance,Increases critical hit chance
+Fortified Armor Plating,5,Shield,Adds shielding armor
+Health Regenerator,2,HealthRegenPerSecond,Regenerates health over time
+Lucky Charm,0.05,LuckMultiplier,Improves upgrade tier chances
+Adaptive Defense,10,BonusHealthFlat,Gain Health per Level
+Versatile Fighter,0.05,DamagePercent,Damage Increase per Level
+Critical Mastery,0.05,CriticalChance,Critical Chance per Level
+Rapid Assault,0.08,AttackSpeedPercent,Attack Speed Up per Level
+Iron Skin,1,Armor,Reduced incoming damage per Level
+Health Regeneration,1.5,HealthRegenPerSecond,Increases regeneration per Level

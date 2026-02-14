@@ -1,0 +1,336 @@
+<project_specification>
+  <project_name>Protocar RL Frontend</project_name>
+
+  <overview>
+    A local web-based dashboard for managing Protocar reinforcement learning training pipeline.
+    View experiments, run tests, visualize debug images, and deploy ONNX models to the Godot game.
+    Personal tool for a single user running on localhost.
+  </overview>
+
+  <technology_stack>
+    <frontend>
+      <framework>React</framework>
+      <styling>Tailwind CSS</styling>
+      <state_management>React Query (for API caching)</state_management>
+      <build_tool>Vite</build_tool>
+    </frontend>
+    <backend>
+      <runtime>Python 3.x</runtime>
+      <framework>FastAPI</framework>
+      <database>None (file-based: experiments.json, test_results.json)</database>
+    </backend>
+    <communication>
+      <api>REST API</api>
+      <port>Backend: 8000, Frontend: 5173</port>
+    </communication>
+  </technology_stack>
+
+  <prerequisites>
+    <environment_setup>
+      - Python 3.x with existing venv at RLTraining/python/venv
+      - Node.js for React frontend
+      - Existing Python RL scripts in RLTraining/python/
+      - Data files: experiments.json, debug_images/, test_results.json
+    </environment_setup>
+  </prerequisites>
+
+  <feature_count>72</feature_count>
+
+  <security_and_access_control>
+    <user_roles>
+      <role name="single_user">
+        <permissions>
+          - Full access to all features
+          - No authentication required
+          - Local access only (localhost)
+        </permissions>
+      </role>
+    </user_roles>
+    <authentication>
+      <method>None (local tool)</method>
+      <session_timeout>None</session_timeout>
+    </authentication>
+  </security_and_access_control>
+
+  <data_sources>
+    <source name="experiments.json">
+      <location>RLTraining/python/experiments.json</location>
+      <structure>
+        - experiment_history: Array of experiments
+        - best_experiment: Object with best results
+        - Each experiment has: id, timestamp, parameters, results, model_path
+        - Results include: success_rate, avg_reward, std_reward, avg_length, n_episodes
+      </structure>
+    </source>
+    <source name="test_results.json">
+      <location>RLTraining/python/debug_images/test_results.json</location>
+      <structure>
+        - model_path, n_episodes, success_count, success_rate
+        - avg_reward, std_reward, min_reward, max_reward
+        - avg_length, std_length
+        - episodes: Array with per-episode data (episode, reward, length, final_distance, success)
+      </structure>
+    </source>
+    <source name="debug_images">
+      <location>RLTraining/python/debug_images/</location>
+      <structure>
+        - debug_episode{N}.png files
+        - Each shows: trajectory, reward per step, vehicle speed, actions, observations
+      </structure>
+    </source>
+  </data_sources>
+
+  <core_features>
+    <dashboard>
+      - Best experiment summary card (success rate, avg reward, model path)
+      - Display best experiment parameters (reward weights, thresholds, etc.)
+      - Total experiment count display
+      - Top 10 experiments table ranked by success rate
+      - TensorBoard launch button (opens new browser window)
+      - Refresh data button
+      - Loading states and error handling
+      - Empty state when no experiments
+    </dashboard>
+
+    <experiments_list>
+      - Table view of all experiments
+      - Columns: ID, timestamp, success rate, avg reward, model path
+      - Filter by minimum success rate (slider or input)
+      - Click row to view experiment details
+      - Experiment detail panel/modal showing full parameters and results
+      - "Run Test" button per experiment
+      - Pagination or virtual scroll for large lists
+      - Loading and empty states
+      - Sort by columns (optional initially)
+    </experiments_list>
+
+    <test_runner>
+      - Select experiment dropdown or from experiments list
+      - Episode count input (default: 100)
+      - Image generation toggle (render flag)
+      - Run test button
+      - Progress indicator during test execution (~1 minute)
+      - Cancel test button
+      - Parse and display results when complete
+      - Results summary: success rate, avg/std reward, episode count
+      - Per-episode results table
+      - Filter episodes by success/failure
+      - Link episodes to debug images (when rendered)
+      - Error handling for failed tests
+    </test_runner>
+
+    <debug_image_gallery>
+      - Grid view of debug episode images
+      - Thumbnail display with episode number
+      - Click to expand/view full size image
+      - Image modal with navigation (prev/next)
+      - Display episode metadata (reward, success, steps, final_distance)
+      - Filter images by episode outcome (success/failure)
+      - Loading states for images
+      - Empty state when no images
+    </debug_image_gallery>
+
+    <onnx_export>
+      - Select experiment/model to export
+      - Display current model path
+      - Export ONNX button
+      - Export progress/status indicator
+      - Deploy to game button (copies to models/vehicle_model.*)
+      - Deployment confirmation message
+      - Error handling for export failures
+      - Show export command output
+    </onnx_export>
+
+    <tensorboard>
+      - Launch TensorBoard button
+      - Opens TensorBoard in new browser window
+      - Status indicator (running/not running)
+      - Process management (start/stop)
+    </tensorboard>
+
+    <general_ui>
+      - Sidebar navigation (Dashboard, Experiments, Test Runner, Export, TensorBoard)
+      - Dark mode theme (default)
+      - Clean, minimal design
+      - Responsive layout
+      - Global error boundary
+      - Loading spinners
+      - Toast notifications for actions
+    </general_ui>
+  </core_features>
+
+  <api_endpoints_summary>
+    <experiments>
+      - GET /api/experiments - List all experiments from experiments.json
+      - GET /api/experiments/best - Get best experiment
+      - GET /api/experiments/{id} - Get single experiment by ID
+    </experiments>
+    <testing>
+      - POST /api/test/run - Start test run (body: experiment_id, episodes, render)
+      - GET /api/test/status - Get running test status/progress
+      - GET /api/test/results - Get latest test results from test_results.json
+      - POST /api/test/cancel - Cancel running test
+    </testing>
+    <export>
+      - POST /api/onnx/export - Export model to ONNX (body: experiment_id)
+      - POST /api/onnx/deploy - Deploy ONNX to game folder
+      - GET /api/onnx/status - Get export status
+    </export>
+    <tensorboard>
+      - POST /api/tensorboard/launch - Start TensorBoard process
+      - POST /api/tensorboard/stop - Stop TensorBoard process
+      - GET /api/tensorboard/status - Check if TensorBoard is running
+    </tensorboard>
+    <files>
+      - GET /api/images/{filename} - Serve debug images
+      - GET /api/images - List available debug images
+    </files>
+  </api_endpoints_summary>
+
+  <python_scripts_integration>
+    <test_execution>
+      - Script: train.py --test {model_path} --test-episodes {n} [--render]
+      - Working directory: RLTraining/python
+      - Output: test_results.json in debug_images/
+      - Images: debug_episode{N}.png in debug_images/ (when --render)
+      - Duration: ~1 minute for 100 episodes
+    </test_execution>
+    <onnx_export>
+      - Script: export_onnx.py {model_path} --output {output_path}
+      - Output: .onnx file in model directory
+      - Deploy target: RLTraining/models/vehicle_model.onnx
+    </onnx_export>
+    <tensorboard>
+      - Command: tensorboard --logdir=logs
+      - Working directory: RLTraining/python
+      - Default port: 6006
+    </tensorboard>
+  </python_scripts_integration>
+
+  <ui_layout>
+    <main_structure>
+      - Fixed sidebar on left (collapsible on mobile)
+      - Main content area on right
+      - Header with page title
+      - Dark theme with neutral grays
+    </main_structure>
+    <sidebar>
+      - Logo/title at top
+      - Navigation items with icons
+      - Active state highlighting
+    </sidebar>
+    <pages>
+      - Dashboard: Cards and tables layout
+      - Experiments: Full-width table with filters
+      - Test Runner: Form + results split view
+      - Export: Simple action panel
+    </pages>
+  </ui_layout>
+
+  <design_system>
+    <color_palette>
+      - Background: Dark gray (#1a1a1a, #2d2d2d)
+      - Surface: Slightly lighter gray (#3d3d3d)
+      - Primary: Blue (#3b82f6)
+      - Success: Green (#22c55e)
+      - Error: Red (#ef4444)
+      - Text: White/light gray (#ffffff, #a3a3a3)
+    </color_palette>
+    <typography>
+      - Font: System font stack (Inter if available)
+      - Monospace for numbers/code: JetBrains Mono or similar
+    </typography>
+  </design_system>
+
+  <implementation_steps>
+    <step number="1">
+      <title>Project Setup</title>
+      <tasks>
+        - Initialize React project with Vite
+        - Configure Tailwind CSS with dark theme
+        - Set up FastAPI backend structure
+        - Configure CORS for local development
+      </tasks>
+    </step>
+    <step number="2">
+      <title>Backend API</title>
+      <tasks>
+        - Implement experiments endpoints (read experiments.json)
+        - Implement test results endpoint (read test_results.json)
+        - Implement image serving endpoint
+        - Add subprocess handling for Python scripts
+      </tasks>
+    </step>
+    <step number="3">
+      <title>Core Frontend</title>
+      <tasks>
+        - Create layout with sidebar navigation
+        - Implement Dashboard page with best experiment display
+        - Implement Experiments list with filtering
+        - Set up React Query for API calls
+      </tasks>
+    </step>
+    <step number="4">
+      <title>Test Runner</title>
+      <tasks>
+        - Create test configuration form
+        - Implement test execution with progress
+        - Display test results
+        - Create per-episode results table
+      </tasks>
+    </step>
+    <step number="5">
+      <title>Image Gallery</title>
+      <tasks>
+        - Create image grid component
+        - Implement image modal with navigation
+        - Link images to episode data
+        - Add filtering by outcome
+      </tasks>
+    </step>
+    <step number="6">
+      <title>ONNX Export & TensorBoard</title>
+      <tasks>
+        - Implement export UI and API
+        - Add deploy to game functionality
+        - Implement TensorBoard launch
+        - Add status indicators
+      </tasks>
+    </step>
+    <step number="7">
+      <title>Polish & Testing</title>
+      <tasks>
+        - Add loading states and error handling
+        - Implement toast notifications
+        - Test all workflows end-to-end
+        - Fix any UI/UX issues
+      </tasks>
+    </step>
+  </implementation_steps>
+
+  <success_criteria>
+    <functionality>
+      - Dashboard displays best experiment from experiments.json
+      - Can view all experiments and filter by success rate
+      - Can run tests on any experiment with progress feedback
+      - Can view debug images linked to episode results
+      - Can export ONNX and deploy to game folder
+      - Can launch TensorBoard in new window
+    </functionality>
+    <user_experience>
+      - Clean, intuitive dark-mode UI
+      - Responsive to user actions (loading states, feedback)
+      - No page crashes or unhandled errors
+    </user_experience>
+    <technical_quality>
+      - Frontend and backend communicate correctly
+      - Python scripts execute successfully via API
+      - File reads/writes work correctly
+    </technical_quality>
+    <design_polish>
+      - Consistent dark theme throughout
+      - Readable text and clear visual hierarchy
+      - Functional on desktop browsers
+    </design_polish>
+  </success_criteria>
+</project_specification>

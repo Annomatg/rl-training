@@ -1,0 +1,31 @@
+ModifierType,PercentModifierType,DisplayName,IsPercent,Tier,Description
+BonusHealthFlat,BonusHealthPercent,Bonus Health,FALSE,Common,Increases Bonus Health
+DamageFlat,DamagePercent,Damage,FALSE,Common,Increases weapon damage output
+BounceCount,None,Bounce Count,FALSE,Epic,Projectiles bounce off surfaces (flat +1 per upgrade)
+PierceCount,None,Pierce Count,FALSE,Rare,Projectiles pierce through enemies (flat +1 per upgrade)
+Range,None,Range,FALSE,Legendary,Increases effective range
+LifeSteal,None,Life Steal,TRUE,Uncommon,Heal based on damage dealt
+AttackSpeedFlat,AttackSpeedPercent,Fire Rate,FALSE,Common,Increases attack speed
+DamageReduction,None,Damage Reduction,FALSE,Legendary,Reduces incoming damage
+Armor,None,Armor,FALSE,Uncommon,Reduces incoming damage
+Shield,None,Shield,FALSE,Uncommon,How much damage can be absorbed
+CriticalChance,None,Critical Chance,TRUE,Uncommon,Increases chance of critical hits (5% per upgrade)
+CriticalDamage,None,Critical Damage,TRUE,Uncommon,Increases critical hit multiplier
+ExperienceMultiplier,None,Experience,TRUE,Uncommon,Increases gathered Experience
+CoinMultiplier,None,Coins,TRUE,Uncommon,Increases gathered Coins
+LuckMultiplier,None,Luck,TRUE,Uncommon,Increases chance of better upgrade tiers (5% per upgrade)
+PickupRadius,None,Pickup Radius,FALSE,Uncommon,Increases Radius for XP Pickup
+ProjectileSpeed,ProjectileSpeedPercent,Projectile Speed,FALSE,Rare,Increases projectile velocity
+ProjectileCount,None,Projectile Count,FALSE,Rare,Adds additional projectiles (flat +1 per upgrade)
+AreaOfEffect,None,Area of Effect,FALSE,Rare,Increases explosion/effect radius
+Duration,DurationPercent,Duration,FALSE,Rare,Increases effect duration
+PushBackFlat,PushBackPercent,PushBack,FALSE,Rare,Increases existing push back effect
+HealthRegenPerSecond,HealthRegenPercent,Regeneration,FALSE,Rare,Increases Health regeneration per second
+VehicleAccelerationPercent,None,Acceleration,TRUE,Rare,Increases Acceleration
+VehicleMaxSpeedPercent,None,Speed,TRUE,Rare,Increases Maximum Speed
+VehicleBrakeForcePercent,None,Breaking,TRUE,Rare,Increases Breaking Force
+VehicleMassPercent,None,Mass,TRUE,Legendary,Increases Mass Resistance
+VehicleSkillChargeSpeed,None,Skill Charge,TRUE,Rare,Increases Skill Charging Speed
+VehicleSkillDuration,None,Skill Duration,TRUE,Rare,Increases Skill Duration
+Difficulty,None,Difficulty,TRUE,Legendary,"Increases Enemy Health, Damage, Spawnrate"
+EliteSpawnChance,None,Elite Spawn Chance,TRUE,Legendary,Increases the chance of spawning an enemy as Elite

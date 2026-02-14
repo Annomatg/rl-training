@@ -1,0 +1,15 @@
+ModId,DisplayName,Description,Tier,ModType,IconFile,ModifierType,ModifierValue,EffectType,EffectValue,EffectDuration,CanStack,MaxStacks
+damage_boost_1,Minor Damage,+5 Damage,Common,ApplyModifier,damage.png,DamageFlat,5,,,0,true,5
+health_boost_1,Minor Health,+20 Max Health,Common,ApplyModifier,health.png,BonusHealthFlat,20,,,0,true,5
+speed_boost_1,Minor Speed,+10% Movement Speed,Common,ApplyModifier,speed.png,VehicleMaxSpeedPercent,0.1,,,0,true,10
+poison_on_hit,Poison Strike,40% chance to poison on hit,Uncommon,OnEnemyHit,poison.png,None,3,Poison,40,5,true,3
+explosive_death,Explosive End,50% chance for explosion on kill,Uncommon,OnKill,explosion.png,None,25,Explosion,50,0,true,2
+shield_on_hit,Defensive Aura,20% chance for shield when hit,Rare,OnGotHit,shield.png,None,30,Shield,20,0,true,3
+damage_boost_2,Major Damage,+15 Damage,Rare,ApplyModifier,damage.png,DamageFlat,15,,,0,true,5
+burn_on_hit,Burning Strikes,30% chance to burn enemies,Rare,OnEnemyHit,fire.png,None,5,Burn,30,4,true,2
+thorns_damage,Thorns,25% chance to damage attackers,Epic,OnGotHit,thorns.png,None,40,Thorns,25,0,true,3
+chain_lightning,Chain Lightning,40% chance to chain on kill,Epic,OnKill,lightning.png,None,35,Chain,40,3,false,1
+mega_explosion,Mega Explosion,60% chance for large explosion on hit,Epic,OnEnemyHit,bigexplosion.png,None,50,Explosion,60,0,true,2
+crit_boost,Critical Master,+25% Crit Chance,Legendary,ApplyModifier,crit.png,CriticalChance,0.25,,,0,true,2
+life_steal,Vampiric Touch,Heal 5 HP on kill,Legendary,OnKill,vampire.png,None,5,Heal,100,0,true,3
+slow_on_hit,Frost Nova,50% chance to slow on hit,Legendary,OnEnemyHit,slow.png,None,0.5,Slow,50,3,true,2
