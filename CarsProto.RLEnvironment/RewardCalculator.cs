@@ -25,18 +25,18 @@ namespace CarsProto.RLEnvironment;
 public class RewardCalculator
 {
     // Optimized reward parameters
-    private const float PROGRESS_WEIGHT = 1.5f;
-    private const float SPEED_BONUS_FACTOR = 0.01f;
-    private const float ALIGNMENT_THRESHOLD = 0.7f;
-    private const float ALIGNMENT_BONUS_WEIGHT = 0.15f;
-    private const float SUCCESS_DISTANCE = 1.5f;
-    private const float SUCCESS_REWARD = 60.0f;
-    private const float TIMEOUT_PENALTY = -15.0f;
+    private const float PROGRESS_WEIGHT = 1.7136718128040538f;
+    private const float SPEED_BONUS_FACTOR = 0.008618493976883143f;
+    private const float ALIGNMENT_THRESHOLD = 0.6452935188895987f;
+    private const float ALIGNMENT_BONUS_WEIGHT = 0.07084437620999585f;
+    private const float SUCCESS_DISTANCE = 0.8100174499111492f;
+    private const float SUCCESS_REWARD = 32.80326585090322f;
+    private const float TIMEOUT_PENALTY = -23.761068946462427f;
     private const float STEERING_SMOOTHNESS_PENALTY = 0.0f;
-    private const float ENEMY_COLLISION_PENALTY = 15.0f;
-    private const float OBSTACLE_DANGER_RADIUS = 0.3f;
-    private const float OBSTACLE_PROXIMITY_WEIGHT = 2.0f;
-    private const float PROGRESS_GATE_FACTOR = 0.5f;
+    private const float ENEMY_COLLISION_PENALTY = 16.39052822178923f;
+    private const float OBSTACLE_DANGER_RADIUS = 0.18695949223060807f;
+    private const float OBSTACLE_PROXIMITY_WEIGHT = 3.1624862821332296f;
+    private const float PROGRESS_GATE_FACTOR = 0.025857093160606054f;
     private int _maxSteps;
     private int _stepCount;
 
@@ -116,7 +116,7 @@ public class RewardCalculator
         reward += progress * (PROGRESS_WEIGHT * progressScale + SPEED_BONUS_FACTOR * normalizedSpeed);
         // Penalty for driving backward
         if (input.Throttle < 0)
-            reward -= 0.5f * Math.Abs(input.Throttle);
+            reward -= 1.2462288551176837f * Math.Abs(input.Throttle);
 
         // 2. Alignment bonus (reward for facing toward target, also gated by obstacle proximity)
         if (currDist > 0.1f)
